@@ -43,18 +43,8 @@ body {
   transition: background-color .6s var(--ease), color .6s var(--ease);
 }
 
-#sky {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .page {
   position: relative;
-  z-index: 1;
   max-width: 42rem;
   margin: 0 auto;
   padding: 1.25rem 1.5rem 4rem;
@@ -65,13 +55,8 @@ body {
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: .5rem 0 2.5rem;
-}
-
-.sigil {
-  color: var(--gold);
-  font-size: 1.2rem;
 }
 
 #theme-toggle {
@@ -131,29 +116,11 @@ html[data-theme="light"] .toggle-label::before { content: "by daylight"; }
   font-size: .95rem;
 }
 
-/* Ornament divider */
-
-.fleuron {
-  text-align: center;
-  color: var(--gold);
-  opacity: .75;
-  margin: 2.6rem 0;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.fleuron::before,
-.fleuron::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid var(--rule);
-}
-
 /* Sections */
 
 section { margin: 0; }
+
+main > section + section { margin-top: 3.2rem; }
 
 h2 {
   font-variant-caps: all-small-caps;
@@ -220,27 +187,6 @@ h2 {
   font-size: .92rem;
 }
 
-/* Craft */
-
-.craft { margin: 0; }
-
-.craft > div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1rem;
-  padding: .45rem 0;
-}
-
-.craft dt {
-  font-variant-caps: all-small-caps;
-  letter-spacing: .12em;
-  color: var(--gold);
-  font-size: .9rem;
-  padding-top: .1rem;
-}
-
-.craft dd { margin: 0; color: var(--ink); }
-
 /* Commonplace book quote */
 
 .commonplace { text-align: center; padding: 0 .5rem; }
@@ -277,39 +223,6 @@ h2 {
   font-size: .85rem;
 }
 
-/* Links */
-
-.links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.links li {
-  border-bottom: 1px solid var(--rule);
-}
-
-.links li:first-child { border-top: 1px solid var(--rule); }
-
-.links a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: .7rem .1rem;
-  color: var(--ink);
-  text-decoration: none;
-  transition: color .25s;
-}
-
-.links a:hover { color: var(--gold-bright); }
-
-.links .arrow {
-  color: var(--gold);
-  transition: transform .25s var(--ease);
-}
-
-.links a:hover .arrow { transform: translate(2px, -2px); }
-
 /* Footer */
 
 footer {
@@ -327,8 +240,7 @@ footer .colophon { font-style: italic; font-size: .8rem; }
 @media (max-width: 560px) {
   body { font-size: 1rem; }
   .page { padding: 1rem 1.25rem 3rem; }
-  .ledger li,
-  .craft > div { grid-template-columns: 1fr; gap: .1rem; }
+  .ledger li { grid-template-columns: 1fr; gap: .1rem; }
   .years { padding-top: 0; }
   .commonplace blockquote { font-size: 1.25rem; }
 }
