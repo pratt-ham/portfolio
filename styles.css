@@ -276,3 +276,73 @@ footer .colophon { font-style: italic; font-size: .8rem; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Candlelight, second pass: a stronger, livelier flame whose light falls
+   on the page itself. theme.js sets the variables on :root - --i/--s/
+   --cx/--cy track the flame, --si/--sx/--sy drive a bright patch that
+   wanders on its own rhythms, so the flicker plays across the text
+   instead of pulsing the whole page at once. Dark mode only. */
+
+html[data-theme="dark"] #candle {
+  background:
+    radial-gradient(circle at var(--cx) var(--cy),
+      rgba(255, 196, 118, calc(.34 * var(--i))) 0,
+      rgba(255, 162, 72, calc(.3 * var(--i))) calc(8% * var(--s)),
+      rgba(255, 132, 48, calc(.2 * var(--i))) calc(22% * var(--s)),
+      rgba(220, 100, 36, calc(.09 * var(--i))) calc(44% * var(--s)),
+      rgba(160, 70, 24, calc(.02 * var(--i))) calc(64% * var(--s)),
+      transparent calc(92% * var(--s))),
+    radial-gradient(ellipse 120% 90% at var(--cx) var(--cy), transparent 26%, rgba(4, 2, 1, .5) 100%);
+}
+
+/* The same flame falling on the text: a warm overlay above the content. */
+
+html[data-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background:
+    radial-gradient(circle at var(--sx, 34%) var(--sy, 55%),
+      rgba(255, 210, 138, calc(.6 * var(--si, 0))) 0,
+      rgba(255, 180, 94, calc(.28 * var(--si, 0))) 15%,
+      transparent 42%),
+    radial-gradient(circle at var(--cx, 14%) var(--cy, 88%),
+      rgba(255, 194, 114, calc(.7 * var(--i, 1))) 0,
+      rgba(255, 152, 62, calc(.34 * var(--i, 1))) 26%,
+      rgba(230, 110, 40, calc(.12 * var(--i, 1))) 52%,
+      transparent 82%);
+}
+
+/* Ignition: dark mode loads unlit - near-black room, flame variables at
+   zero - then theme.js raises --ig as the flame catches and fades each
+   section in as the light front reaches it. Reduced motion never sees
+   this: the head script marks the page lit immediately. */
+
+html[data-theme="dark"][data-flame="unlit"] body,
+html[data-theme="dark"][data-flame="igniting"] body {
+  background: #0b0906;
+}
+
+html[data-theme="dark"][data-flame="unlit"] #candle,
+html[data-theme="dark"][data-flame="igniting"] #candle {
+  background:
+    radial-gradient(circle at var(--cx) var(--cy),
+      rgba(255, 196, 118, calc(.34 * var(--i) * var(--ig, 1))) 0,
+      rgba(255, 162, 72, calc(.3 * var(--i) * var(--ig, 1))) calc(8% * var(--s)),
+      rgba(255, 132, 48, calc(.2 * var(--i) * var(--ig, 1))) calc(22% * var(--s)),
+      rgba(220, 100, 36, calc(.09 * var(--i) * var(--ig, 1))) calc(44% * var(--s)),
+      rgba(160, 70, 24, calc(.02 * var(--i) * var(--ig, 1))) calc(64% * var(--s)),
+      transparent calc(92% * var(--s))),
+    radial-gradient(ellipse 120% 90% at var(--cx) var(--cy), transparent 26%, rgba(4, 2, 1, calc(.5 + .5 * (1 - var(--ig, 1)))) 100%);
+}
+
+html[data-theme="dark"][data-flame="igniting"] body::after {
+  background:
+    radial-gradient(circle at var(--cx, 14%) var(--cy, 88%),
+      rgba(255, 194, 114, calc(.7 * var(--i) * var(--ig))) 0,
+      rgba(255, 152, 62, calc(.34 * var(--i) * var(--ig))) calc(26% * (0.4 + 0.6 * var(--ig))),
+      transparent calc(82% * (0.3 + 0.7 * var(--ig))));
+}
