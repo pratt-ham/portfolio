@@ -10,7 +10,11 @@
 (function () {
   var saved = null;
   try { saved = localStorage.getItem('pb-theme'); } catch (e) {}
-  document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+  var theme = saved === 'light' ? 'light' : 'dark';
+  var root = document.documentElement;
+  root.dataset.theme = theme;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (theme === 'dark') root.dataset.flame = still ? 'lit' : 'unlit';
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
