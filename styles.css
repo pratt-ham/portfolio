@@ -29,33 +29,30 @@ html[data-theme="light"] {
   --card: rgba(44, 35, 20, .04);
 }
 
-/* Candlelight: a warm living flame low on the page, dark mode only.
-   One soft source, quick falloff, gentle irregular flicker. */
+/* Candlelight: a real flame's light, dark mode only. theme.js drives the
+   variables (intensity, sway, breadth) with smooth layered noise. */
 
-html[data-theme="dark"] body::before {
-  content: "";
+#candle { display: none; }
+
+html[data-theme="dark"] #candle {
+  display: block;
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  --cx: 14%;
+  --cy: 88%;
+  --i: 1;
+  --s: 1;
   background:
-    radial-gradient(ellipse 46% 34% at 50% 112%, rgba(255, 199, 120, .26), transparent 70%),
-    radial-gradient(ellipse 96% 78% at 50% 108%, rgba(255, 172, 78, .13), rgba(255, 150, 55, .045) 46%, transparent 72%),
-    linear-gradient(rgba(6, 4, 2, .38), transparent 34%);
-  transform-origin: 50% 100%;
-  animation: candle-flicker 6s ease-in-out infinite;
-}
-
-@keyframes candle-flicker {
-  0%, 100% { opacity: 1; transform: scale(1) translateY(0); }
-  9%  { opacity: .93; }
-  16% { opacity: .99; transform: scale(1.012) translateY(-2px); }
-  27% { opacity: .9; }
-  36% { opacity: .97; transform: scale(.994) translateY(1px); }
-  48% { opacity: .87; }
-  59% { opacity: .95; transform: scale(1.008) translateY(-1px); }
-  71% { opacity: .91; }
-  83% { opacity: .98; transform: scale(1.004); }
+    radial-gradient(circle at var(--cx) var(--cy),
+      rgba(255, 190, 110, calc(.2 * var(--i))) 0,
+      rgba(255, 160, 70, calc(.2 * var(--i))) calc(7% * var(--s)),
+      rgba(255, 130, 48, calc(.13 * var(--i))) calc(20% * var(--s)),
+      rgba(220, 100, 36, calc(.06 * var(--i))) calc(42% * var(--s)),
+      rgba(160, 70, 24, calc(.015 * var(--i))) calc(62% * var(--s)),
+      transparent calc(90% * var(--s))),
+    radial-gradient(ellipse 120% 90% at var(--cx) var(--cy), transparent 30%, rgba(4, 2, 1, .5) 100%);
 }
 
 * { box-sizing: border-box; }
@@ -74,6 +71,7 @@ body {
 
 .page {
   position: relative;
+  z-index: 1;
   max-width: 42rem;
   margin: 0 auto;
   padding: 1.25rem 1.5rem 4rem;
@@ -84,7 +82,7 @@ body {
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   padding: .5rem 0 2.5rem;
 }
 
@@ -119,7 +117,7 @@ html[data-theme="light"] .toggle-label::before { content: "by daylight"; }
 
 /* Hero */
 
-.hero { text-align: center; padding: 2rem 0 1rem; }
+.hero { text-align: left; padding: 2rem 0 1rem; }
 
 .name {
   font-family: "Fraunces", "EB Garamond", Georgia, serif;
@@ -218,7 +216,7 @@ h2 {
 
 /* Commonplace book quote */
 
-.commonplace { text-align: center; padding: 0 .5rem; }
+.commonplace { text-align: left; }
 
 .commonplace blockquote {
   margin: 0;
@@ -256,7 +254,7 @@ h2 {
 
 footer {
   margin-top: 3.5rem;
-  text-align: center;
+  text-align: left;
   color: var(--faint);
   font-size: .88rem;
 }
@@ -277,5 +275,4 @@ footer .colophon { font-style: italic; font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  html[data-theme="dark"] body::before { animation: none; }
 }
