@@ -29,6 +29,35 @@ html[data-theme="light"] {
   --card: rgba(44, 35, 20, .04);
 }
 
+/* Candlelight: a warm living flame low on the page, dark mode only.
+   One soft source, quick falloff, gentle irregular flicker. */
+
+html[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 112%, rgba(255, 199, 120, .26), transparent 70%),
+    radial-gradient(ellipse 96% 78% at 50% 108%, rgba(255, 172, 78, .13), rgba(255, 150, 55, .045) 46%, transparent 72%),
+    linear-gradient(rgba(6, 4, 2, .38), transparent 34%);
+  transform-origin: 50% 100%;
+  animation: candle-flicker 6s ease-in-out infinite;
+}
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: 1; transform: scale(1) translateY(0); }
+  9%  { opacity: .93; }
+  16% { opacity: .99; transform: scale(1.012) translateY(-2px); }
+  27% { opacity: .9; }
+  36% { opacity: .97; transform: scale(.994) translateY(1px); }
+  48% { opacity: .87; }
+  59% { opacity: .95; transform: scale(1.008) translateY(-1px); }
+  71% { opacity: .91; }
+  83% { opacity: .98; transform: scale(1.004); }
+}
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -193,14 +222,14 @@ h2 {
 
 .commonplace blockquote {
   margin: 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fraunces", "Tiro Devanagari Hindi", Georgia, serif;
   font-style: italic;
   font-weight: 350;
   font-size: 1.45rem;
   line-height: 1.4;
 }
 
-.commonplace blockquote p { margin: 0 0 .6rem; }
+.commonplace blockquote p { margin: 0 0 .6rem; white-space: pre-line; }
 
 .commonplace blockquote p::before { content: "\201C"; color: var(--gold); }
 .commonplace blockquote p::after { content: "\201D"; color: var(--gold); }
@@ -248,4 +277,5 @@ footer .colophon { font-style: italic; font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  html[data-theme="dark"] body::before { animation: none; }
 }
