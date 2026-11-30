@@ -55,6 +55,12 @@ Push to `main`. Vercel (project `portfolio`, team `pdc10`) deploys it as a stati
 - Languages, as given by the owner: Hindi / Urdu (one language, native speaker), English C2 (non-native phonology), Punjabi B2 (working proficiency), Turkish B1 (working proficiency), Sanskrit (liturgical interpretation, no CEFR level), Persian A1 (currently studying). CEFR level sits on the right, description in italics.
 - Nothing in the repo hardcodes the old Vercel URL. Links to other vercel.app projects (Maktub, Stamped) are intentional.
 
+### Making edits (standing fast path)
+
+- Zero downtime rule: never push to main directly. Every change goes branch, PR, Vercel preview check, then merge. Vercel deploys main on merge. The two Nov 30 outages both came from direct-to-main commits; keep the preview check even for one-line edits.
+- Fast path: scripted git push over HTTPS with a repo-scoped fine-grained token (GitHub token "instinct-portfolio-pushes", contents read/write on this repo only, expires Feb 28, 2027; a copy lives in the owner's Instinct vault as "GitHub portfolio push token"). With it a text edit is clone, edit, push branch, PR, preview check, merge. Minutes, no browser editor.
+- After changing styles.css or any asset loaded with ?v=, bump the query string in index.html so returning visitors get the new file.
+
 ### Open items
 
 - Old URL redirect to the new one: owner chose to leave both live. Do not add a redirect without asking.

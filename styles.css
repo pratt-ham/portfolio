@@ -191,13 +191,6 @@ html:not(.js) .commonplace .slide + .slide { margin-top: 2.4rem; }
 
 .commonplace cite::before { content: ""; }
 
-.commonplace .caption {
-  margin: 2.4rem 0 0;
-  color: var(--faint);
-  font-style: italic;
-  font-size: .85rem;
-}
-
 /* Carousel: slides stacked in one cell, cross-fading; small dot controls */
 
 .js .commonplace .slides {
@@ -226,7 +219,7 @@ html:not(.js) .commonplace .slide + .slide { margin-top: 2.4rem; }
   display: flex;
   gap: 0;
   align-items: center;
-  margin-top: 1.6rem;
+  margin: 2.4rem 0 0;
 }
 
 .carousel-dots .dot {
@@ -276,7 +269,6 @@ footer {
 
 footer p { margin: .2rem 0; }
 footer a { color: inherit; }
-footer .colophon { font-style: italic; font-size: .8rem; }
 
 /* Small screens */
 
