@@ -333,3 +333,26 @@ footer .colophon { font-style: italic; font-size: .8rem; }
 .pbar span { display: block; height: 2px; width: 0; background: var(--ink); border-radius: 2px; }
 #yt-host { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 @media (max-width: 560px) { .pbar { flex-basis: 3.5rem; } .player { padding: 0 .75rem; } }
+
+/* Read shelf: one row, free horizontal scroll, no visible controls */
+.shelf { overflow: hidden; }
+.books {
+  list-style: none; margin: 0 calc(-1 * max(1.25rem, (100vw - 42rem) / 2 + 1.5rem)); padding: 0 max(1.25rem, calc((100vw - 42rem) / 2 + 1.5rem)) .25rem;
+  display: flex; gap: 1.1rem; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y; cursor: grab; outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1.25rem, #000 calc(100% - 1.25rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 1.25rem, #000 calc(100% - 1.25rem), transparent 100%);
+}
+.books::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.books.drag { cursor: grabbing; user-select: none; }
+.book { flex: none; width: 6.4rem; display: flex; flex-direction: column; }
+.book img, .book .nocover {
+  width: 6.4rem; height: 9.6rem; object-fit: cover; border-radius: 3px;
+  background: var(--bg-soft); box-shadow: 0 0 0 1px var(--rule);
+  -webkit-user-drag: none; user-select: none;
+}
+.book .nocover { display: grid; place-items: center; font-size: 2rem; color: var(--faint); }
+.bt { margin-top: .55rem; font-size: .78rem; font-weight: 600; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ba { margin-top: .15rem; font-size: .72rem; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
