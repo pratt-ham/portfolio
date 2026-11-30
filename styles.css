@@ -1,5 +1,5 @@
 /* Pratham Bhalla - portfolio
-   Quiet print: ink on paper, no accent colour. Dark by default. */
+   Clean sans (Inter + Mukta), no accent colour. Dark by default. */
 
 :root {
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -33,7 +33,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1.075rem;
   line-height: 1.65;
   transition: background-color .6s var(--ease), color .6s var(--ease);
@@ -90,12 +90,12 @@ html[data-theme="light"] .toggle-label::before { content: "by daylight"; }
 .hero { text-align: left; padding: 2rem 0 1rem; }
 
 .name {
-  font-family: "Fraunces", "EB Garamond", Georgia, serif;
-  font-weight: 400;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
   font-size: clamp(2.6rem, 7.5vw, 3.9rem);
   line-height: 1.05;
   margin: 0 0 .9rem;
-  letter-spacing: .01em;
+  letter-spacing: -.015em;
 }
 
 .roles {
@@ -139,7 +139,7 @@ h2 {
 /* About */
 
 .about .lede::first-letter {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 3.1em;
   line-height: .82;
   float: left;
@@ -193,28 +193,28 @@ h2 {
   font-size: .92rem;
 }
 
-/* Commonplace book quotes */
+/* Commonplace book quotes: quiet carousel, one quote at a time */
 
 .commonplace { text-align: left; }
 
-.commonplace blockquote {
+.commonplace .slide {
   margin: 0;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
   font-style: italic;
-  font-weight: 350;
-  font-size: 1.45rem;
-  line-height: 1.4;
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.45;
 }
 
-.commonplace blockquote + blockquote { margin-top: 2.4rem; }
+html:not(.js) .commonplace .slide + .slide { margin-top: 2.4rem; }
 
-.commonplace blockquote p { margin: 0 0 .6rem; white-space: pre-line; }
+.commonplace .slide p { margin: 0 0 .6rem; white-space: pre-line; }
 
-.commonplace blockquote p::before { content: "\201C"; color: var(--faint); }
-.commonplace blockquote p::after { content: "\201D"; color: var(--faint); }
+.commonplace .slide p::before { content: "\201C"; color: var(--faint); }
+.commonplace .slide p::after { content: "\201D"; color: var(--faint); }
 
-.commonplace blockquote p[lang="hi"] {
-  font-family: "Mukta", "Fraunces", Georgia, serif;
+.commonplace .slide p[lang="hi"] {
+  font-family: "Mukta", "Inter", sans-serif;
   font-style: normal;
   font-weight: 300;
 }
@@ -228,13 +228,66 @@ h2 {
   color: var(--muted);
 }
 
-.commonplace cite::before { content: "— "; }
+.commonplace cite::before { content: "\2014 "; }
 
 .commonplace .caption {
   margin: 2.4rem 0 0;
   color: var(--faint);
   font-style: italic;
   font-size: .85rem;
+}
+
+/* Carousel: slides stacked in one cell, cross-fading; small dot controls */
+
+.js .commonplace .slides { display: grid; }
+
+.js .commonplace .slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s var(--ease), visibility 0s linear 1s;
+}
+
+.js .commonplace .slide.active {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s var(--ease), visibility 0s;
+}
+
+.carousel-dots { display: none; }
+
+.js .carousel-dots {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
+.carousel-dots .dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .35;
+  cursor: pointer;
+  transition: opacity .3s;
+}
+
+.carousel-dots .dot:hover { opacity: .8; }
+
+.carousel-dots .dot.active {
+  opacity: 1;
+  background: var(--ink);
+}
+
+.carousel-dots .dot:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--muted);
+  outline-offset: 3px;
 }
 
 /* Footer */
@@ -256,7 +309,7 @@ footer .colophon { font-style: italic; font-size: .8rem; }
   .page { padding: 1rem 1.25rem 3rem; }
   .ledger li { grid-template-columns: 1fr; gap: .1rem; }
   .years { padding-top: 0; }
-  .commonplace blockquote { font-size: 1.25rem; }
+  .commonplace .slide { font-size: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
