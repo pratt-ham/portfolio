@@ -36,7 +36,8 @@
     i = (n + tracks.length) % tracks.length;
     show();
     if (!ready) return;
-    if (autoplay) { want = true; setPlaying(true); yt.loadVideoById(tracks[i].id); } else yt.cueVideoById(tracks[i].id);
+    var v = { videoId: tracks[i].id, startSeconds: tracks[i].start || 0 };
+    if (autoplay) { want = true; setPlaying(true); yt.loadVideoById(v); } else yt.cueVideoById(v);
   }
   function onState(e) {
     var S = window.YT.PlayerState;
