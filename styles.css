@@ -272,7 +272,7 @@ html:not(.js) .commonplace .slide + .slide { margin-top: 2.4rem; }
 
 .carousel-dots .dot.active {
   opacity: 1;
-  background: var(--ink);
+  background-color: var(--ink); /* not the background shorthand: that would reset background-clip */
 }
 
 .carousel-dots .dot:focus-visible {
