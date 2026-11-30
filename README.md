@@ -46,7 +46,8 @@ Push to `main`. Vercel (project `portfolio`, team `pdc10`) deploys it as a stati
 - Favicon set: favicon.svg (original), favicon.ico, 16/32 PNGs, apple-touch-icon, android-chrome 192/512, `site.webmanifest`. All show the same serif P on dark.
 - `robots.txt` allows all and references `sitemap.xml` (single URL). Update `lastmod` in the sitemap on content changes.
 - IndexNow key file: `4819a9e53da64d058bdc1641224ae36d.txt` (the file name is the key). Used to ping Bing/Yandex on new URLs. To resubmit: POST JSON {"host":"prathambhalla.com","key":"<the key>","keyLocation":"https://prathambhalla.com/4819a9e53da64d058bdc1641224ae36d.txt","urlList":["https://prathambhalla.com/"]} to https://api.indexnow.org/indexnow.
-- Google Search Console: domain property verified via DNS TXT, under the getvantagepro@gmail.com Google account. Sitemap submitted there. Add work.pratham as an owner in GSC settings if wanted.
+- Google Analytics: GA4 property "prathambhalla.com" (property id 566240383, web stream 16445067860, measurement ID G-JB7T9D0QG4) under the "Pratham" Analytics account on work.pratham@gmail.com. The gtag.js snippet sits in index.html head. View at analytics.google.com.
+- Google Search Console: domain property verified via DNS TXT, owned by work.pratham@gmail.com (getvantagepro removed 2026-11-30). Sitemap submitted.
 - Bing Webmaster Tools: see note from 2026-11-30 agent report; verification may live as a CNAME to verify.bing.com. Do not remove it.
 
 ### Content decisions (from the owner)
