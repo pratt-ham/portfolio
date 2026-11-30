@@ -7,13 +7,13 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #101010;
-  --bg-soft: #181817;
+  --bg: #000000;
+  --bg-soft: #101010;
   --ink: #e8e8e4;
   --muted: #a2a29c;
   --faint: #6d6d68;
-  --rule: rgba(232, 232, 228, .16);
-  --card: rgba(232, 232, 228, .035);
+  --rule: rgba(232, 232, 228, .22);
+  --card: rgba(232, 232, 228, .06);
 }
 
 html[data-theme="light"] {
