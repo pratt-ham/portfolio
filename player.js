@@ -2,9 +2,9 @@
 (function () {
   'use strict';
   var tracks = [
+    { id: 'GhR-JkpDyFA', title: 'Taxidi Sta Kithira', artist: 'George Dalaras' },
     { id: 'zkftL2KCfgo', title: 'El Bent El Shalabeya', artist: 'Fairuz' },
-    { id: 'v6obc62X8KY', title: 'Where the Blue of the Night (Meets the Gold of the Day)', artist: 'Bing Crosby \u00b7 1932' },
-    { id: 'GhR-JkpDyFA', title: 'Taxidi Sta Kithira', artist: 'George Dalaras' }
+    { id: 'v6obc62X8KY', title: 'Where the Blue of the Night (Meets the Gold of the Day)', artist: 'Bing Crosby \u00b7 1932' }
   ];
   var i = 0, yt = null, ready = false, timer = null, want = false;
   var root = document.getElementById('player');
