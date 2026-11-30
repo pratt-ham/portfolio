@@ -138,14 +138,6 @@ h2 {
 
 /* About */
 
-.about .lede::first-letter {
-  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 3.1em;
-  line-height: .82;
-  float: left;
-  padding: .06em .12em 0 0;
-}
-
 .about p { margin: 0 0 1rem; }
 
 /* Ledgers (experience, projects) */
