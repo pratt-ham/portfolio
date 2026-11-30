@@ -189,7 +189,7 @@ html:not(.js) .commonplace .slide + .slide { margin-top: 2.4rem; }
   color: var(--muted);
 }
 
-.commonplace cite::before { content: "\2014 "; }
+.commonplace cite::before { content: ""; }
 
 .commonplace .caption {
   margin: 2.4rem 0 0;
