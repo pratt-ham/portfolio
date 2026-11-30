@@ -275,6 +275,7 @@ footer {
 }
 
 footer p { margin: .2rem 0; }
+footer a { color: inherit; }
 footer .colophon { font-style: italic; font-size: .8rem; }
 
 /* Small screens */
