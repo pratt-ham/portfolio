@@ -6,7 +6,7 @@
     { id: 'v6obc62X8KY', title: 'Where the Blue of the Night (Meets the Gold of the Day)', artist: 'Bing Crosby \u00b7 1932' },
     { id: 'GhR-JkpDyFA', title: 'Taxidi Sta Kithira', artist: 'George Dalaras' }
   ];
-  var i = 0, yt = null, ready = false, timer = null;
+  var i = 0, yt = null, ready = false, timer = null, want = false;
   var root = document.getElementById('player');
   var $ = function (id) { return document.getElementById(id); };
   var playBtn = $('p-play'), bar = $('p-bar'), fill = $('p-fill');
@@ -33,12 +33,13 @@
     i = (n + tracks.length) % tracks.length;
     show();
     if (!ready) return;
-    if (autoplay) yt.loadVideoById(tracks[i].id); else yt.cueVideoById(tracks[i].id);
+    if (autoplay) { want = true; setPlaying(true); yt.loadVideoById(tracks[i].id); } else yt.cueVideoById(tracks[i].id);
   }
   function onState(e) {
     var S = window.YT.PlayerState;
-    if (e.data === S.PLAYING) setPlaying(true);
-    else if (e.data === S.PAUSED || e.data === S.CUED) setPlaying(false);
+    if (e.data === S.PLAYING || e.data === S.BUFFERING) { want = true; setPlaying(true); }
+    else if (e.data === S.PAUSED) { want = false; setPlaying(false); }
+    else if (e.data === S.CUED) setPlaying(false);
     else if (e.data === S.ENDED) load(i + 1, true);
   }
   function init() {
@@ -49,7 +50,7 @@
       events: {
         onReady: function () { ready = true; timer = setInterval(tick, 500); },
         onStateChange: onState,
-        onError: function () { load(i + 1, true); }
+        onError: function () { load(i + 1, want); }
       }
     });
   }
@@ -61,11 +62,11 @@
 
   playBtn.addEventListener('click', function () {
     if (!ready) return;
-    var st = yt.getPlayerState();
-    if (st === window.YT.PlayerState.PLAYING) yt.pauseVideo(); else yt.playVideo();
+    if (want) { want = false; setPlaying(false); yt.pauseVideo(); }
+    else { want = true; setPlaying(true); yt.playVideo(); }
   });
-  $('p-prev').addEventListener('click', function () { load(i - 1, root.classList.contains('playing')); });
-  $('p-next').addEventListener('click', function () { load(i + 1, root.classList.contains('playing')); });
+  $('p-prev').addEventListener('click', function () { load(i - 1, want); });
+  $('p-next').addEventListener('click', function () { load(i + 1, want); });
   function seek(clientX) {
     if (!ready) return;
     var r = bar.getBoundingClientRect();
