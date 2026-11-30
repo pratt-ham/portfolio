@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pratham Bhalla</title>
 <meta name="description" content="Pratham Bhalla is a multidisciplinary developer, designer and writer based in Mumbai.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261130d" type="image/svg+xml">
 <script>
 (function () {
   var saved = null;
@@ -17,9 +17,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261130c">
+<link rel="stylesheet" href="/styles.css?v=20261130d">
 </head>
 <body>
+
+<div class="player" id="player" role="region" aria-label="Music player">
+  <button type="button" class="pbtn" id="p-prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+  <button type="button" class="pbtn main" id="p-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <button type="button" class="pbtn" id="p-next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
+  <div class="pmeta"><span class="ptitle" id="p-title">El Bent El Shalabeya</span><span class="partist" id="p-artist">Fairuz</span></div>
+  <div class="pbar" id="p-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="p-fill"></span></div>
+  <div id="yt-host" aria-hidden="true"></div>
+</div>
 
 <div class="page">
   <header class="topbar">
@@ -38,11 +47,21 @@
     <section aria-labelledby="work-h">
       <h2 id="work-h">Selected Work</h2>
       <ol class="ledger">
-        <li><span class="entry"><a href="https://deadpoets.fm" target="_blank" rel="noopener"><strong>Dead Poets FM</strong></a></span><span class="year">2026</span></li>
-        <li><span class="entry"><a href="https://pratt-s-geoexplorer-pratham-bhalla-660853649600.asia-southeast1.run.app/" target="_blank" rel="noopener"><strong>Pratt&rsquo;s Geoexplorer</strong></a></span><span class="year">2026</span></li>
-        <li><span class="entry"><a href="https://maktub-seven.vercel.app" target="_blank" rel="noopener"><strong>Maktub Arabic</strong></a></span><span class="year">2025</span></li>
-        <li><span class="entry"><a href="https://ignisdrago.in/collections/art" target="_blank" rel="noopener"><strong>Ignis Drago</strong></a></span><span class="year">2020</span></li>
-        <li><span class="entry"><a href="https://stamped-five.vercel.app/" target="_blank" rel="noopener"><strong>Stamped Canada</strong></a></span><span class="year">2020</span></li>
+        <li><span class="entry"><a href="https://deadpoets.fm" target="_blank" rel="noopener"><strong>Dead Poets FM</strong></a>
+          <span class="note">A listening room for poetry, great poems read aloud</span>
+        </span><span class="year">2026</span></li>
+        <li><span class="entry"><a href="https://pratt-s-geoexplorer-pratham-bhalla-660853649600.asia-southeast1.run.app/" target="_blank" rel="noopener"><strong>Pratt&rsquo;s Geoexplorer</strong></a>
+          <span class="note">Interactive world map for exploring countries</span>
+        </span><span class="year">2026</span></li>
+        <li><span class="entry"><a href="https://maktub-seven.vercel.app" target="_blank" rel="noopener"><strong>Maktub Arabic</strong></a>
+          <span class="note">Flashcard app for learning Quranic Arabic vocabulary</span>
+        </span><span class="year">2025</span></li>
+        <li><span class="entry"><a href="https://ignisdrago.in/collections/art" target="_blank" rel="noopener"><strong>Ignis Drago</strong></a>
+          <span class="note">Luxury polos and graphic tees, India storefront</span>
+        </span><span class="year">2020</span></li>
+        <li><span class="entry"><a href="https://stamped-five.vercel.app/" target="_blank" rel="noopener"><strong>Stamped Canada</strong></a>
+          <span class="note">Study-in-Canada bundle for students: guides, templates, tools</span>
+        </span><span class="year">2020</span></li>
         <li><span class="entry"><a href="https://www.instagram.com/whoosh.life/" target="_blank" rel="noopener"><strong>Whoosh Apparel</strong></a>
           <span class="note">Design Lead, DTC clothing brand</span>
         </span><span class="year">2018</span></li>
@@ -86,7 +105,8 @@
   </footer>
 </div>
 
-<script src="/theme.js?v=20261130c"></script>
-<script src="/carousel.js?v=20261130c"></script>
+<script src="/theme.js?v=20261130d"></script>
+<script src="/player.js?v=20261130d"></script>
+<script src="/carousel.js?v=20261130d"></script>
 </body>
 </html>
