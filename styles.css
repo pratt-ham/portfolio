@@ -255,31 +255,40 @@ html:not(.js) .commonplace .slide + .slide { margin-top: 2.4rem; }
 }
 
 .carousel-dots .dot {
-  width: 6px;
-  height: 6px;
-  padding: 14px; /* invisible hit area: 34px tap target, dot stays visually 6px */
-  box-sizing: content-box;
+  width: 34px; /* invisible hit area: 34px tap target */
+  height: 34px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--muted);
-  background-clip: content-box;
-  opacity: .35;
+  background: transparent;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.carousel-dots .dot::before {
+  content: "";
+  width: 6px; /* the visible dot: fixed size, independent of the hit area */
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .35;
   transition: opacity .3s;
 }
 
-.carousel-dots .dot:hover { opacity: .8; }
+.carousel-dots .dot:hover::before { opacity: .8; }
 
-.carousel-dots .dot.active {
+.carousel-dots .dot.active::before {
   opacity: 1;
-  background-color: var(--ink); /* not the background shorthand: that would reset background-clip */
+  background: var(--ink);
 }
 
 .carousel-dots .dot:focus-visible {
-  opacity: 1;
   outline: 1px solid var(--muted);
   outline-offset: 3px;
 }
+
+.carousel-dots .dot:focus-visible::before { opacity: 1; }
 
 /* Footer */
 
