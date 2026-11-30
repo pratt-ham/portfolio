@@ -64,6 +64,48 @@
     reduceMotion.addEventListener('change', function () { stop(); start(); });
   }
 
+  /* Touch swipe: horizontal swipes change the quote, vertical scroll keeps working
+     (CSS sets touch-action: pan-y on the swipe area). */
+  var swipeArea = carousel.querySelector('.slides') || carousel;
+  var tracking = false;
+  var swiping = false;
+  var startX = 0;
+  var startY = 0;
+  var SWIPE_MIN = 40;
+
+  swipeArea.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    tracking = true;
+    swiping = false;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+
+  swipeArea.addEventListener('pointermove', function (e) {
+    if (!tracking) return;
+    var dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (!swiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiping = true;
+    }
+  });
+
+  swipeArea.addEventListener('pointerup', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.clientX - startX;
+    if (swiping && Math.abs(dx) >= SWIPE_MIN) {
+      show(current + (dx < 0 ? 1 : -1));
+      restart();
+    }
+    swiping = false;
+  });
+
+  swipeArea.addEventListener('pointercancel', function () {
+    tracking = false;
+    swiping = false;
+  });
+
   show(0);
   start();
 })();
