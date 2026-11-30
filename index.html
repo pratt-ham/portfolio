@@ -11,11 +11,12 @@
   var saved = null;
   try { saved = localStorage.getItem('pb-theme'); } catch (e) {}
   document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+  document.documentElement.classList.add('js');
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Mukta:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..600;1,300..600&family=Mukta:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -72,29 +73,39 @@
 
     <section class="commonplace" aria-labelledby="quote-h">
       <h2 id="quote-h" class="visually-hidden">From the commonplace book</h2>
-      <blockquote>
-        <p lang="hi">फ़िक्र-ए-मआश, इश्क़-ए-बुताँ, याद-ए-रफ़्तगाँ
+      <div class="carousel" id="quote-carousel" aria-roledescription="carousel" aria-label="Commonplace book quotes">
+        <div class="slides">
+          <blockquote class="slide active">
+            <p lang="hi">फ़िक्र-ए-मआश, इश्क़-ए-बुताँ, याद-ए-रफ़्तगाँ
 इस ज़िंदगी में अब कोई क्या क्या किया करे</p>
-        <cite>Sauda</cite>
-      </blockquote>
-      <blockquote>
-        <p>A man will renounce any pleasures you like but he will not give up his suffering</p>
-        <cite>George Gurdjieff</cite>
-      </blockquote>
-      <blockquote>
-        <p lang="hi">मैं नहीं आया तुम्हारे द्वार, पथ ही मुड़ गया था।</p>
-        <cite>Shiv Mangal Singh Suman</cite>
-      </blockquote>
+            <cite>Sauda</cite>
+          </blockquote>
+          <blockquote class="slide">
+            <p>A man will renounce any pleasures you like but he will not give up his suffering</p>
+            <cite>George Gurdjieff</cite>
+          </blockquote>
+          <blockquote class="slide">
+            <p lang="hi">मैं नहीं आया तुम्हारे द्वार, पथ ही मुड़ गया था।</p>
+            <cite>Shiv Mangal Singh Suman</cite>
+          </blockquote>
+        </div>
+        <div class="carousel-dots">
+          <button type="button" class="dot active" data-index="0" aria-label="Quote 1 of 3, Sauda" aria-current="true"></button>
+          <button type="button" class="dot" data-index="1" aria-label="Quote 2 of 3, George Gurdjieff"></button>
+          <button type="button" class="dot" data-index="2" aria-label="Quote 3 of 3, Shiv Mangal Singh Suman"></button>
+        </div>
+      </div>
       <p class="caption">from the commonplace book</p>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Pratham Bhalla</p>
-    <p class="colophon">Set in Fraunces, EB Garamond &amp; Mukta</p>
+    <p class="colophon">Set in Inter &amp; Mukta</p>
   </footer>
 </div>
 
 <script src="/theme.js"></script>
+<script src="/carousel.js"></script>
 </body>
 </html>
