@@ -10,20 +10,15 @@
 (function () {
   var saved = null;
   try { saved = localStorage.getItem('pb-theme'); } catch (e) {}
-  var theme = saved === 'light' ? 'light' : 'dark';
-  var root = document.documentElement;
-  root.dataset.theme = theme;
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (theme === 'dark') root.dataset.flame = still ? 'lit' : 'unlit';
+  document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Mukta:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div id="candle" aria-hidden="true"></div>
 
 <div class="page">
   <header class="topbar">
@@ -51,7 +46,7 @@
       <ol class="ledger">
         <li>
           <span class="years">2018 &ndash; 2020</span>
-          <span class="entry"><strong>Design Lead</strong>, Whoosh Apparel
+          <span class="entry"><strong>Design Lead</strong>, <a href="https://www.instagram.com/whoosh.life/" target="_blank" rel="noopener">Whoosh Apparel</a>
             <span class="note">DTC clothing brand</span>
           </span>
         </li>
@@ -67,19 +62,28 @@
     <section aria-labelledby="proj-h">
       <h2 id="proj-h">Side Projects</h2>
       <ol class="ledger">
-        <li><span class="years">2026</span><span class="entry"><strong>Dead Poets FM</strong></span></li>
-        <li><span class="years">2026</span><span class="entry"><strong>Pratt&rsquo;s Geoexplorer</strong></span></li>
-        <li><span class="years">2025 &ndash; 2026</span><span class="entry"><strong>Maktub Arabic</strong></span></li>
-        <li><span class="years">2020 &ndash; 2023</span><span class="entry"><strong>Ignis Drago</strong></span></li>
-        <li><span class="years">2020 &ndash; 2021</span><span class="entry"><strong>Stamped Canada</strong></span></li>
+        <li><span class="years">2026</span><span class="entry"><a href="https://deadpoets.fm" target="_blank" rel="noopener"><strong>Dead Poets FM</strong></a></span></li>
+        <li><span class="years">2026</span><span class="entry"><a href="https://pratt-s-geoexplorer-pratham-bhalla-660853649600.asia-southeast1.run.app/" target="_blank" rel="noopener"><strong>Pratt&rsquo;s Geoexplorer</strong></a></span></li>
+        <li><span class="years">2025 &ndash; 2026</span><span class="entry"><a href="https://maktub-seven.vercel.app" target="_blank" rel="noopener"><strong>Maktub Arabic</strong></a></span></li>
+        <li><span class="years">2020 &ndash; 2023</span><span class="entry"><a href="https://ignisdrago.in/collections/art" target="_blank" rel="noopener"><strong>Ignis Drago</strong></a></span></li>
+        <li><span class="years">2020 &ndash; 2021</span><span class="entry"><a href="https://stamped-five.vercel.app/" target="_blank" rel="noopener"><strong>Stamped Canada</strong></a></span></li>
       </ol>
     </section>
 
     <section class="commonplace" aria-labelledby="quote-h">
       <h2 id="quote-h" class="visually-hidden">From the commonplace book</h2>
       <blockquote>
-        <p id="quote-text"></p>
-        <cite id="quote-cite"></cite>
+        <p lang="hi">फ़िक्र-ए-मआश, इश्क़-ए-बुताँ, याद-ए-रफ़्तगाँ
+इस ज़िंदगी में अब कोई क्या क्या किया करे</p>
+        <cite>Sauda</cite>
+      </blockquote>
+      <blockquote>
+        <p>A man will renounce any pleasures you like but he will not give up his suffering</p>
+        <cite>George Gurdjieff</cite>
+      </blockquote>
+      <blockquote>
+        <p lang="hi">मैं नहीं आया तुम्हारे द्वार, पथ ही मुड़ गया था।</p>
+        <cite>Shiv Mangal Singh Suman</cite>
       </blockquote>
       <p class="caption">from the commonplace book</p>
     </section>
@@ -87,7 +91,7 @@
 
   <footer>
     <p>&copy; 2026 Pratham Bhalla</p>
-    <p class="colophon">Set in Fraunces &amp; EB Garamond</p>
+    <p class="colophon">Set in Fraunces, EB Garamond &amp; Mukta</p>
   </footer>
 </div>
 
