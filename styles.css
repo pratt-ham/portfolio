@@ -86,31 +86,6 @@ html[data-theme="dark"] .toggle-label::before { content: "after dark"; }
 html[data-theme="light"] .toggle-icon::before { content: "\2600"; } /* sun */
 html[data-theme="light"] .toggle-label::before { content: "by daylight"; }
 
-/* Hero */
-
-.hero { text-align: left; padding: 3.5rem 0 1.5rem; }
-
-.name {
-  font-weight: 600;
-  font-size: clamp(1.9rem, 5vw, 2.5rem);
-  line-height: 1.1;
-  margin: 0 0 .6rem;
-  letter-spacing: -.01em;
-}
-
-.roles {
-  color: var(--muted);
-  margin: 0 0 .3rem;
-  font-size: 1rem;
-}
-
-.locale {
-  color: var(--muted);
-  font-style: italic;
-  margin: 0;
-  font-size: .95rem;
-}
-
 /* Sections */
 
 section { margin: 0; }
@@ -133,9 +108,9 @@ h2 {
   white-space: nowrap;
 }
 
-/* About */
+/* Intro */
 
-.about p { margin: 0 0 1rem; }
+.intro p { margin: 0 0 1rem; }
 
 /* Ledgers (experience, projects) */
 
@@ -146,20 +121,20 @@ h2 {
 }
 
 .ledger li {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   gap: 1rem;
-  padding: .55rem 0;
+  padding: .8rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
 .ledger li:last-child { border-bottom: 0; }
 
-.years {
+.year {
   color: var(--faint);
   font-size: .9rem;
   font-variant-numeric: tabular-nums;
-  padding-top: .15rem;
   white-space: nowrap;
 }
 
@@ -307,8 +282,6 @@ footer .colophon { font-style: italic; font-size: .8rem; }
 @media (max-width: 560px) {
   body { font-size: 1rem; }
   .page { padding: 1rem 1.25rem 3rem; }
-  .ledger li { grid-template-columns: 1fr; gap: .1rem; }
-  .years { padding-top: 0; }
   .commonplace .slide { font-size: 1.25rem; }
 }
 
