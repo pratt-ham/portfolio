@@ -7,7 +7,8 @@
     { id: 'v6obc62X8KY', title: 'Where the Blue of the Night (Meets the Gold of the Day)', artist: 'Bing Crosby \u00b7 1932' },
     { id: '0CjWbLCm_8s', title: 'Kanha Main Tose Haari', artist: 'Pandit Birju Maharaj' },
     { id: 'vApho8HCFh4', title: 'Gaud Sarang: Piyu Palan Lagi Mori Ankhiya', artist: 'D. V. Paluskar' },
-    { id: 'l0Y_zLtv6wE', title: 'Humri Atariyape Aajare', artist: 'Shobha Gurtu' }
+    { id: 'l0Y_zLtv6wE', title: 'Humri Atariyape Aajare', artist: 'Shobha Gurtu' },
+    { id: 'gP_hP3i5P8c', title: 'Dekhi Zamane Ki Yaari', artist: 'Mohammed Rafi \u00b7 Kaagaz Ke Phool' }
   ];
   var i = 0, yt = null, ready = false, timer = null, want = false;
   var root = document.getElementById('player');
