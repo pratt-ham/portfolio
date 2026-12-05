@@ -20,3 +20,9 @@
   });
   applyToggleLabel();
 })();
+
+/* Footer year follows the visitor's current year (2026 in the HTML is the no-JS fallback). */
+(function () {
+  var y = String(new Date().getFullYear());
+  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = y; });
+})();
