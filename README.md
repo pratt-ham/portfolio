@@ -6,7 +6,7 @@ Live: https://prathambhalla.com (custom domain, bought 2026-11-30 on Cloudflare 
 
 ## Agent handoff
 
-Last updated: 2026-11-30. Read this before changing anything.
+Last updated: 2026-12-05. Read this before changing anything.
 
 ### Files
 
@@ -17,6 +17,8 @@ Last updated: 2026-11-30. Read this before changing anything.
 - `shelf.js`: drag/scroll behaviour for the book shelf.
 - `carousel.js`: cross-fading quote carousel with dots.
 - `favicon.svg`.
+- `photos/index.html`: unlinked-from-nav photos page (footer link only), 10 photos. Visible order is a fixed deliberate mix, not age-sorted; ages are interleaved on purpose. Each figure carries `--ar` (aspect ratio w/h); `ph-a`/`ph-b`/`ph-c` set `--m` flex-basis multipliers that control where rows break, and `ph-wide` (the panorama) takes a full row. Keep the JSON-LD ImageObject list, alt texts and filenames terse ("Pratham Bhalla", "as a child", "as a toddler" only; the owner rejected descriptive metadata). The homepage photo `/2-pratham-bhalla.jpg` is reused in the grid at the same URL.
+- `photos.js`: photos page lightbox (click to open, arrows/counter/Esc/swipe); reads the grid's DOM order.
 
 ### Conventions
 
