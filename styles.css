@@ -391,7 +391,7 @@ footer a { color: inherit; }
   -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none;
   touch-action: none;
 }
-.photo-grid figure.ph { position: relative; translate: var(--dx, 0px) var(--dy, 0px); }
+.photo-grid figure.ph { position: relative; translate: var(--dx, 0px) var(--dy, 0px); scale: var(--s, 1); }
 .photo-grid figure.ph.dragging { z-index: 20; } /* inline z-index from photos.js keeps a dropped photo on top */
 .photo-grid figure.ph.dragging a { cursor: grabbing; transform: rotate(0deg) scale(1.04); box-shadow: 0 4px 8px rgba(0,0,0,.35), 0 22px 44px rgba(0,0,0,.45); transition: box-shadow .2s; }
 .photo-grid img { -webkit-user-drag: none; pointer-events: none; }
