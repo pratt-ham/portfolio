@@ -350,7 +350,11 @@ footer a { color: inherit; }
 .bt { margin-top: .55rem; font-size: .78rem; font-weight: 600; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ba { margin-top: .15rem; font-size: .72rem; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Photos page: justified rows (target row height 300px, 8px gap) + lightbox */
+/* Photos page: composed justified rows + lightbox.
+   Order is a fixed deliberate mix (not age-sorted). Per-photo --m multipliers
+   set each photo's flex basis, which controls where rows break; the grown row
+   height is always (row width - gaps) / sum of aspect ratios on that row.
+   .ph-wide takes a full row on its own. */
 .page-wide { max-width: 80rem; }
 
 .photo-grid {
@@ -365,9 +369,14 @@ footer a { color: inherit; }
 .photo-grid figure.ph {
   margin: 0;
   flex-grow: calc(var(--ar) * 100);
-  flex-basis: calc(var(--ar) * var(--row));
+  flex-basis: calc(var(--ar) * var(--row) * var(--m, .8));
   min-width: 0;
 }
+
+.photo-grid figure.ph-a { --m: 2.3; }
+.photo-grid figure.ph-b { --m: 1.6; }
+.photo-grid figure.ph-c { --m: 1.5; }
+.photo-grid figure.ph-wide { flex-basis: 100%; }
 
 .photo-grid figure.ph a {
   display: block;
@@ -383,6 +392,8 @@ footer a { color: inherit; }
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--rule);
   background: var(--bg-soft);
   animation: photo-in .7s var(--ease) both;
 }
@@ -391,6 +402,7 @@ footer a { color: inherit; }
 
 @media (max-width: 560px) {
   .photo-grid { --row: 200px; gap: 6px; }
+  .photo-grid figure.ph { --m: 1; }
 }
 
 .lb {
