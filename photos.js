@@ -3,6 +3,31 @@
   'use strict';
   var links = Array.prototype.slice.call(document.querySelectorAll('#photo-grid figure.ph a'));
   if (!links.length) return;
+  /* Load shuffle: each print starts at a random spot on the page, slides through one or two more random spots,
+     then settles into its own place. In the page plane only, fully opaque, about a second in all. */
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && links[0].animate) {
+    var grid = document.getElementById('photo-grid'), gr = grid.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    links.forEach(function (a) {
+      var r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var rot = parseFloat(getComputedStyle(a.parentNode).getPropertyValue('--rot')) || 0;
+      var pt = function () {
+        return 'translate(' + Math.round(rnd(r.width * .4, vw - r.width * .4) - cx) + 'px,' +
+               Math.round(rnd(gr.top + r.height * .3, gr.bottom - r.height * .3) - cy) + 'px) rotate(' + rnd(-24, 24).toFixed(1) + 'deg)';
+      };
+      var ease = 'cubic-bezier(.3, .7, .3, 1)';
+      var frames = [
+        { transform: pt(), offset: 0, easing: ease },
+        { transform: pt(), offset: .34, easing: ease },
+        { transform: pt(), offset: .62, easing: ease },
+        { transform: 'translate(' + rnd(-5, 5).toFixed(1) + 'px,' + rnd(-5, 5).toFixed(1) + 'px) rotate(' + (rot + rnd(-3, 3)).toFixed(1) + 'deg)', offset: .86, easing: 'ease-out' },
+        { transform: 'rotate(' + rot + 'deg)', offset: 1 }
+      ];
+      a.animate(frames, { duration: 1150, delay: Math.round(Math.random() * 140), fill: 'backwards' });
+    });
+  }
+
   var box = null, img, count, idx = 0, lastFocus = null;
 
   function show(i) {
