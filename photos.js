@@ -66,15 +66,35 @@
     a.addEventListener('dragstart', function (e) { e.preventDefault(); });
     a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     var fig = a.parentNode, pid = null, sx, sy, ox, oy, active = false;
+    var pts = {}, pinch = null, MINS = 0.6, MAXS = 3;
+    function curS() { return parseFloat(fig.style.getPropertyValue('--s')) || 1; }
+    function setS(v) { fig.style.setProperty('--s', Math.min(MAXS, Math.max(MINS, v)).toFixed(3)); }
+    function dist() {
+      var k = Object.keys(pts);
+      return Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y) || 1;
+    }
     a.addEventListener('pointerdown', function (e) {
-      if (pid !== null || (e.pointerType === 'mouse' && e.button > 0)) return;
+      if (e.pointerType === 'mouse' && e.button > 0) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { a.setPointerCapture(e.pointerId); } catch (err) {}
+      if (Object.keys(pts).length === 2) {
+        pinch = { d: dist(), s: curS() };
+        pid = null; active = false; moved = true;
+        fig.classList.remove('dragging'); fig.classList.add('pinching'); fig.style.zIndex = ++topZ;
+        return;
+      }
+      if (pid !== null || pinch) return;
       pid = e.pointerId; active = false; moved = false;
       sx = e.clientX; sy = e.clientY;
       ox = parseFloat(fig.style.getPropertyValue('--dx')) || 0;
       oy = parseFloat(fig.style.getPropertyValue('--dy')) || 0;
-      try { a.setPointerCapture(pid); } catch (err) {}
     });
     a.addEventListener('pointermove', function (e) {
+      if (pts[e.pointerId]) { pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY; }
+      if (pinch) {
+        if (Object.keys(pts).length >= 2) { e.preventDefault(); setS(pinch.s * dist() / pinch.d); }
+        return;
+      }
       if (e.pointerId !== pid) return;
       var dx = e.clientX - sx, dy = e.clientY - sy;
       if (!active) {
@@ -86,14 +106,25 @@
       fig.style.setProperty('--dy', (oy + dy) + 'px');
     });
     function end(e) {
+      delete pts[e.pointerId];
+      try { a.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (pinch) {
+        if (!Object.keys(pts).length) { pinch = null; fig.classList.remove('pinching'); setTimeout(function () { moved = false; }, 0); }
+        return;
+      }
       if (e.pointerId !== pid) return;
       pid = null; active = false;
       fig.classList.remove('dragging');
-      try { a.releasePointerCapture(e.pointerId); } catch (err) {}
       setTimeout(function () { moved = false; }, 0);
     }
     a.addEventListener('pointerup', end);
     a.addEventListener('pointercancel', end);
+    a.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey) return; /* trackpad pinch or ctrl+scroll resizes the card */
+      e.preventDefault();
+      setS(curS() * Math.exp(-e.deltaY * 0.01));
+      fig.style.zIndex = ++topZ;
+    }, { passive: false });
   });
 
   window.addEventListener('keydown', function (e) {
