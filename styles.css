@@ -401,6 +401,28 @@ footer a { color: inherit; }
   z-index: 2;
   box-shadow: 0 2px 4px rgba(0,0,0,.32), 0 14px 34px rgba(0,0,0,.36);
 }
+/* Load: prints are tossed into place, quick stagger, soft settle. */
+@keyframes ph-toss {
+  0% { opacity: 0; transform: translate(var(--tx, 0px), -140px) rotate(calc(var(--rot, 0deg) + var(--tr, 10deg) * 2)) scale(1.35); filter: drop-shadow(0 34px 28px rgba(0,0,0,.30)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  30% { opacity: 1; }
+  58% { opacity: 1; transform: translate(calc(var(--tx, 0px) * -.12), 0) rotate(calc(var(--rot, 0deg) - var(--tr, 10deg) * .22)) scale(1); filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  74% { transform: translate(calc(var(--tx, 0px) * -.05), -9px) rotate(calc(var(--rot, 0deg) + var(--tr, 10deg) * .1)) scale(1.025); filter: drop-shadow(0 8px 8px rgba(0,0,0,.18)); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  88% { transform: translate(0, 0) rotate(calc(var(--rot, 0deg) - var(--tr, 10deg) * .05)) scale(1); filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); animation-timing-function: ease-out; }
+  100% { opacity: 1; transform: rotate(var(--rot, 0deg)); filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+}
+.photo-grid figure.ph a { animation: ph-toss .95s linear backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+.photo-grid figure.ph:nth-child(1) { --i: 3; --tx: -30px; --tr: 9deg; }
+.photo-grid figure.ph:nth-child(2) { --i: 0; --tx: 24px; --tr: -11deg; }
+.photo-grid figure.ph:nth-child(3) { --i: 6; --tx: -18px; --tr: 7deg; }
+.photo-grid figure.ph:nth-child(4) { --i: 2; --tx: 34px; --tr: -8deg; }
+.photo-grid figure.ph:nth-child(5) { --i: 8; --tx: -26px; --tr: 12deg; }
+.photo-grid figure.ph:nth-child(6) { --i: 4; --tx: 20px; --tr: -9deg; }
+.photo-grid figure.ph:nth-child(7) { --i: 1; --tx: -36px; --tr: 8deg; }
+.photo-grid figure.ph:nth-child(8) { --i: 7; --tx: 28px; --tr: -12deg; }
+.photo-grid figure.ph:nth-child(9) { --i: 5; --tx: -22px; --tr: 10deg; }
+.photo-grid figure.ph:nth-child(10) { --i: 9; --tx: 30px; --tr: -7deg; }
+@media (prefers-reduced-motion: reduce) { .photo-grid figure.ph a { animation: none; } }
+
 .photo-grid figure.ph a:focus-visible { outline: 1px solid var(--muted); outline-offset: 3px; }
 
 .photo-grid img {
@@ -473,3 +495,6 @@ body.lb-open { overflow: hidden; }
 html[data-theme="light"] .photo-grid figure.ph a { box-shadow: 0 0 0 1px rgba(29, 29, 27, .22); }
 html[data-theme="light"] .photo-grid figure.ph a:hover { box-shadow: 0 0 0 1px rgba(29, 29, 27, .4); }
 html[data-theme="light"] .photo-grid figure.ph.dragging a { box-shadow: 0 0 0 1px rgba(29, 29, 27, .4); }
+
+/* Photos page: tossed or dragged prints never widen the page. */
+html:has(#photo-grid), body:has(#photo-grid) { overflow-x: clip; }
