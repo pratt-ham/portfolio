@@ -468,3 +468,8 @@ footer a { color: inherit; }
 }
 
 body.lb-open { overflow: hidden; }
+
+/* Light mode: crisp border-like edge instead of a soft drop shadow */
+html[data-theme="light"] .photo-grid figure.ph a { box-shadow: 0 0 0 1px rgba(29, 29, 27, .22); }
+html[data-theme="light"] .photo-grid figure.ph a:hover { box-shadow: 0 0 0 1px rgba(29, 29, 27, .4); }
+html[data-theme="light"] .photo-grid figure.ph.dragging a { box-shadow: 0 0 0 1px rgba(29, 29, 27, .4); }
