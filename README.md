@@ -18,7 +18,7 @@ Last updated: 2026-12-05. Read this before changing anything.
 - `carousel.js`: cross-fading quote carousel with dots.
 - `favicon.svg`.
 - `photos/index.html`: unlinked-from-nav photos page (footer link only), 10 photos. Visible order is a fixed deliberate mix, not age-sorted; ages are interleaved on purpose. Each figure carries `--ar` (aspect ratio w/h); `ph-a`/`ph-b`/`ph-c` set `--m` flex-basis multipliers that control where rows break, and `ph-wide` (the panorama) takes a full row. Keep the JSON-LD ImageObject list, alt texts and filenames terse ("Pratham Bhalla", "as a child", "as a toddler" only; the owner rejected descriptive metadata). The homepage photo `/2-pratham-bhalla.jpg` is reused in the grid at the same URL.
-- `photos.js`: photos page lightbox (click to open, arrows/counter/Esc/swipe); reads the grid's DOM order. Polaroids are draggable (pointer events, touch-action none, 5px threshold, rising z-index) and pinch-resizable per card (two pointers, or ctrl+wheel/trackpad pinch; `--s` scale 0.6 to 3, session only). On load the prints animate in (`ph-toss` keyframes, per-figure `--i` stagger order, disabled under prefers-reduced-motion).
+- `photos.js`: photos page lightbox (click to open, arrows/counter/Esc/swipe); reads the grid's DOM order. Polaroids are draggable (pointer events, touch-action none, 5px threshold, rising z-index) and pinch-resizable per card (two pointers, or ctrl+wheel/trackpad pinch; `--s` scale 0.6 to 3, session only). On load the prints fly in from above, fully opaque, no fades (`ph-toss` keyframes, per-figure `--i` stagger order, disabled under prefers-reduced-motion).
 
 ### Conventions
 
