@@ -39,7 +39,7 @@
         { transform: 'translate(' + rnd(-5, 5).toFixed(1) + 'px,' + rnd(-5, 5).toFixed(1) + 'px) rotate(' + (rot + rnd(-3, 3)).toFixed(1) + 'deg)', offset: .86, easing: 'ease-out' },
         { transform: 'rotate(' + rot + 'deg)', offset: 1 }
       ];
-      a.animate(frames, { duration: 1150, delay: Math.round(Math.random() * 140), fill: 'backwards' });
+      a.animate(frames, { duration: 920, delay: Math.round(Math.random() * 110), fill: 'backwards' });
     });
   }
 
