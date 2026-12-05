@@ -2,9 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://prathambhalla.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image>
       <image:loc>https://prathambhalla.com/2-pratham-bhalla.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prathambhalla.com/photos/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-childhood-portrait.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-childhood-red-sweater.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-portrait.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-glasses-and-mask.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-by-the-monument.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-beach-cap.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://prathambhalla.com/photos/pratham-bhalla-park-bench.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
