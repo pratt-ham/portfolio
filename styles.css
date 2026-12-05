@@ -356,13 +356,14 @@ footer a { color: inherit; }
    height is always (row width - gaps) / sum of aspect ratios on that row.
    .ph-wide takes a full row on its own. Each print carries a slight --rot
    rotation; hover straightens it. */
-.page-wide { max-width: 80rem; }
+.page-wide { max-width: 64rem; }
 
 .photo-grid {
-  --row: 300px;
+  --row: 170px;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 40px 34px;
+  padding: 1rem 0 3rem;
 }
 
 .photo-grid::after { content: ""; flex-grow: 1000000; }
@@ -370,14 +371,11 @@ footer a { color: inherit; }
 .photo-grid figure.ph {
   margin: 0;
   flex-grow: calc(var(--ar) * 100);
-  flex-basis: calc(var(--ar) * var(--row) * var(--m, .8));
+  flex-basis: calc(var(--ar) * var(--row) * var(--m, 1));
+  max-width: calc(var(--ar) * 260px + 20px);
   min-width: 0;
 }
 
-.photo-grid figure.ph-a { --m: 2.3; }
-.photo-grid figure.ph-b { --m: 1.6; }
-.photo-grid figure.ph-c { --m: 1.5; }
-.photo-grid figure.ph-wide { flex-basis: 100%; }
 
 .photo-grid figure.ph a {
   display: block;
@@ -415,7 +413,7 @@ footer a { color: inherit; }
 @keyframes photo-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 560px) {
-  .photo-grid { --row: 200px; gap: 10px; }
+  .photo-grid { --row: 130px; gap: 26px 20px; }
   .photo-grid figure.ph { --m: 1; }
   .photo-grid figure.ph a { padding: 6px 6px 20px; }
 }
