@@ -56,7 +56,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  var moved = false;
+  var moved = false, topZ = 30;
   links.forEach(function (a, i) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
@@ -79,7 +79,7 @@
       var dx = e.clientX - sx, dy = e.clientY - sy;
       if (!active) {
         if (Math.abs(dx) + Math.abs(dy) < 5) return;
-        active = true; moved = true; fig.classList.add('dragging');
+        active = true; moved = true; fig.classList.add('dragging'); fig.style.zIndex = ++topZ;
       }
       e.preventDefault();
       fig.style.setProperty('--dx', (ox + dx) + 'px');
