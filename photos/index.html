@@ -166,11 +166,11 @@
   document.documentElement.classList.add('js');
 })();
 </script>
-<link rel="stylesheet" href="/styles.css?v=20261205b">
+<link rel="stylesheet" href="/styles.css?v=20261205c">
 </head>
 <body>
 
-<div class="page">
+<div class="page page-wide">
   <header class="topbar">
     <button id="theme-toggle" type="button" aria-label="Switch to light theme">
       <span class="toggle-icon" aria-hidden="true"></span>
@@ -180,28 +180,14 @@
 
   <main>
     <h1 class="visually-hidden">Photos of Pratham Bhalla</h1>
-    <div class="photo-grid">
-      <figure>
-        <img src="/photos/pratham-bhalla-childhood-portrait.jpg" alt="Childhood portrait of Pratham Bhalla in a red polo shirt" width="720" height="1280" decoding="async">
-      </figure>
-      <figure>
-        <img src="/photos/pratham-bhalla-childhood-red-sweater.jpg" alt="Childhood photo of Pratham Bhalla smiling in a red zip sweater" width="453" height="535" decoding="async">
-      </figure>
-      <figure>
-        <img src="/photos/pratham-bhalla-portrait.jpg" alt="Portrait of Pratham Bhalla with dark hair, wearing a black jacket" width="834" height="1600" decoding="async">
-      </figure>
-      <figure>
-        <img src="/photos/pratham-bhalla-glasses-and-mask.jpg" alt="Pratham Bhalla wearing glasses and a face mask, in a black and red jacket" width="900" height="1600" decoding="async">
-      </figure>
-      <figure>
-        <img src="/photos/pratham-bhalla-by-the-monument.jpg" alt="Pratham Bhalla standing on stone steps in front of a monument, in a light blue coat and face mask" width="900" height="1600" decoding="async">
-      </figure>
-      <figure>
-        <img src="/photos/pratham-bhalla-beach-cap.jpg" alt="Pratham Bhalla in a navy cap and shirt on a beach at dusk" width="858" height="1277" decoding="async">
-      </figure>
-      <figure>
-        <img src="/photos/pratham-bhalla-park-bench.jpg" alt="Pratham Bhalla seen from behind, sitting on a green park bench above a city plaza" width="1600" height="618" decoding="async">
-      </figure>
+    <div class="photo-grid" id="photo-grid" role="group" aria-label="Photo album">
+      <figure class="ph" style="--ar:0.5625"><a href="/photos/pratham-bhalla-childhood-portrait.jpg"><img src="/photos/pratham-bhalla-childhood-portrait.jpg" alt="Childhood portrait of Pratham Bhalla in a red polo shirt" width="720" height="1280" decoding="async"></a></figure>
+      <figure class="ph" style="--ar:0.8467"><a href="/photos/pratham-bhalla-childhood-red-sweater.jpg"><img src="/photos/pratham-bhalla-childhood-red-sweater.jpg" alt="Childhood photo of Pratham Bhalla smiling in a red zip sweater" width="453" height="535" decoding="async"></a></figure>
+      <figure class="ph" style="--ar:0.5212"><a href="/photos/pratham-bhalla-portrait.jpg"><img src="/photos/pratham-bhalla-portrait.jpg" alt="Portrait of Pratham Bhalla with dark hair, wearing a black jacket" width="834" height="1600" decoding="async"></a></figure>
+      <figure class="ph" style="--ar:0.5625"><a href="/photos/pratham-bhalla-glasses-and-mask.jpg"><img src="/photos/pratham-bhalla-glasses-and-mask.jpg" alt="Pratham Bhalla wearing glasses and a face mask, in a black and red jacket" width="900" height="1600" decoding="async"></a></figure>
+      <figure class="ph" style="--ar:0.5625"><a href="/photos/pratham-bhalla-by-the-monument.jpg"><img src="/photos/pratham-bhalla-by-the-monument.jpg" alt="Pratham Bhalla standing on stone steps in front of a monument, in a light blue coat and face mask" width="900" height="1600" decoding="async"></a></figure>
+      <figure class="ph" style="--ar:0.6719"><a href="/photos/pratham-bhalla-beach-cap.jpg"><img src="/photos/pratham-bhalla-beach-cap.jpg" alt="Pratham Bhalla in a navy cap and shirt on a beach at dusk" width="858" height="1277" decoding="async"></a></figure>
+      <figure class="ph" style="--ar:2.5890"><a href="/photos/pratham-bhalla-park-bench.jpg"><img src="/photos/pratham-bhalla-park-bench.jpg" alt="Pratham Bhalla seen from behind, sitting on a green park bench above a city plaza" width="1600" height="618" decoding="async"></a></figure>
     </div>
   </main>
 
@@ -212,5 +198,6 @@
 </div>
 
 <script src="/theme.js?v=20261130f"></script>
+<script src="/photos.js?v=20261205b"></script>
 </body>
 </html>
