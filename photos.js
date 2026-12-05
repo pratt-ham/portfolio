@@ -1,6 +1,21 @@
 /* Photos page lightbox: click to open, arrows / swipe / keys to move, Esc or backdrop to close. */
 (function () {
   'use strict';
+  /* Random resting order on every load (before the lightbox reads DOM order): Fisher-Yates over the figures,
+     and each print may flip its tilt direction. */
+  (function () {
+    var g = document.getElementById('photo-grid');
+    if (!g) return;
+    var figs = Array.prototype.slice.call(g.querySelectorAll('figure.ph'));
+    for (var i = figs.length - 1; i > 0; i--) {
+      var k = Math.floor(Math.random() * (i + 1)), t = figs[i]; figs[i] = figs[k]; figs[k] = t;
+    }
+    figs.forEach(function (f) {
+      var rot = parseFloat(f.style.getPropertyValue('--rot')) || 0;
+      if (Math.random() < .5) f.style.setProperty('--rot', (-rot) + 'deg');
+      g.appendChild(f);
+    });
+  })();
   var links = Array.prototype.slice.call(document.querySelectorAll('#photo-grid figure.ph a'));
   if (!links.length) return;
   /* Load shuffle: each print starts at a random spot on the page, slides through one or two more random spots,
