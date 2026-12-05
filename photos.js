@@ -56,8 +56,50 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
+  var moved = false;
   links.forEach(function (a, i) {
-    a.addEventListener('click', function (e) { e.preventDefault(); open(i); });
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (moved) { moved = false; return; }
+      open(i);
+    });
+    a.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    var fig = a.parentNode, sx, sy, ox, oy, down = false, active = false, timer = null, touch = false;
+    function begin() { active = true; fig.classList.add('dragging'); }
+    function pos(e) { return { x: e.clientX, y: e.clientY }; }
+    a.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      down = true; active = false; moved = false; touch = e.pointerType === 'touch';
+      sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(fig.style.getPropertyValue('--dx')) || 0;
+      oy = parseFloat(fig.style.getPropertyValue('--dy')) || 0;
+      if (touch) timer = setTimeout(function () { if (down) begin(); }, 220);
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!active) {
+        if (Math.abs(dx) + Math.abs(dy) < 6) return;
+        if (touch) { clearTimeout(timer); down = false; return; }
+        begin();
+      }
+      moved = true;
+      fig.style.setProperty('--dx', (ox + dx) + 'px');
+      fig.style.setProperty('--dy', (oy + dy) + 'px');
+    });
+    function end() {
+      clearTimeout(timer);
+      if (!down) return;
+      down = false;
+      fig.classList.remove('dragging');
+      if (!moved) active = false;
+      setTimeout(function () { moved = false; }, 0);
+      active = false;
+    }
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    a.addEventListener('touchmove', function (e) { if (active) e.preventDefault(); }, { passive: false });
+    a.addEventListener('contextmenu', function (e) { if (touch) e.preventDefault(); });
   });
 
   window.addEventListener('keydown', function (e) {
