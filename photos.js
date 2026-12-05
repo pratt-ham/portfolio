@@ -109,6 +109,10 @@
     var pts = {}, pinch = null, MINS = 0.6, MAXS = 3;
     function curS() { return parseFloat(fig.style.getPropertyValue('--s')) || 1; }
     function setS(v) { fig.style.setProperty('--s', Math.min(MAXS, Math.max(MINS, v)).toFixed(3)); }
+    function two() { var k = Object.keys(pts); return [pts[k[0]], pts[k[1]]]; }
+    function ang() { var p = two(); return Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x) * 180 / Math.PI; }
+    function mid() { var p = two(); return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 }; }
+    function curR() { return parseFloat(fig.style.getPropertyValue('--rr')) || 0; }
     function dist() {
       var k = Object.keys(pts);
       return Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y) || 1;
@@ -118,7 +122,9 @@
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       try { a.setPointerCapture(e.pointerId); } catch (err) {}
       if (Object.keys(pts).length === 2) {
-        pinch = { d: dist(), s: curS() };
+        var m0 = mid();
+        pinch = { d: dist(), s: curS(), a: ang(), r: curR(), mx: m0.x, my: m0.y,
+          dx: parseFloat(fig.style.getPropertyValue('--dx')) || 0, dy: parseFloat(fig.style.getPropertyValue('--dy')) || 0 };
         pid = null; active = false; moved = true;
         fig.classList.remove('dragging'); fig.classList.add('pinching'); fig.style.zIndex = ++topZ;
         return;
@@ -132,7 +138,17 @@
     a.addEventListener('pointermove', function (e) {
       if (pts[e.pointerId]) { pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY; }
       if (pinch) {
-        if (Object.keys(pts).length >= 2) { e.preventDefault(); setS(pinch.s * dist() / pinch.d); }
+        if (Object.keys(pts).length >= 2) {
+          e.preventDefault();
+          setS(pinch.s * dist() / pinch.d);
+          var da = ang() - pinch.a; da = ((da + 540) % 360) - 180; /* shortest turn since the last move */
+          pinch.a = ang(); pinch.r += da;
+          fig.style.setProperty('--rr', pinch.r.toFixed(2) + 'deg');
+          var m = mid();
+          pinch.dx += m.x - pinch.mx; pinch.dy += m.y - pinch.my; pinch.mx = m.x; pinch.my = m.y;
+          fig.style.setProperty('--dx', pinch.dx + 'px');
+          fig.style.setProperty('--dy', pinch.dy + 'px');
+        }
         return;
       }
       if (e.pointerId !== pid) return;
